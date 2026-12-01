@@ -1,0 +1,25 @@
+# Publica automáticamente la web TITANS Veterinaria en Cloudflare Pages
+# cada vez que se suben cambios a la rama main.
+name: Publicar en Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Publicar la carpeta sitio/ en el proyecto titans-vet
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy sitio --project-name=titans-vet --branch=main --commit-dirty=true

@@ -1,0 +1,30 @@
+{
+  "name": "TITANS Vet · Manual interactivo",
+  "short_name": "TITANS VET",
+  "description": "Manual de uso, guía de trabajo y formación del equipo RAMASON TITANS para fisioterapia y rehabilitación veterinaria.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0d0f",
+  "theme_color": "#0c0d0f",
+  "icons": [
+    {
+      "src": "media/app/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "media/app/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "media/app/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

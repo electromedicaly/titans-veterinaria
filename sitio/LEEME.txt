@@ -1,0 +1,51 @@
+TITANS VET · MANUAL INTERACTIVO DE VETERINARIA (versión de prueba para validación)
+====================================================================================
+
+Contenido
+---------
+  index.html              Página principal (todo el manual y el simulador)
+  manifest.webmanifest    Datos para instalarla como aplicación (icono, nombre, colores)
+  sw.js                   Guarda la página en el dispositivo para que abra rápido y sin conexión
+  vendor/three.min.js     Motor 3D del visor (copia local)
+  media/                  Imágenes, modelos 3D del caballo y del perro, vídeos, casos clínicos y fuentes
+
+Cómo publicarlo
+---------------
+1. Descomprime el zip y sube la carpeta «titans-vet» completa a tu alojamiento web
+   (Cloudflare Pages, como las webs de Estética y Fisio, o cualquier otro hosting).
+   En Cloudflare Pages: Workers y Pages → Crear → Pages → Subir recursos → arrastra la carpeta.
+   Nombre sugerido del proyecto: titans-vet  →  https://titans-vet.pages.dev
+2. Debe servirse por https para que funcione la instalación como aplicación.
+
+Para una prueba rápida en el ordenador: abre una terminal en la carpeta y ejecuta
+   python -m http.server 8080
+y entra en http://localhost:8080 (abrir el index.html con doble clic no carga el visor 3D
+ni los vídeos por las restricciones de seguridad del navegador).
+
+Dos formas de uso
+-----------------
+- ORDENADOR (formaciones online, Teams, Zoom): todo el manual con todas las opciones.
+  Botón de pantalla completa en la esquina inferior derecha del visor (tecla F).
+  Atajos: E equipo · M manípulo · A aplicación · F pantalla completa.
+  En «Aplicación» se elige caballo o perro y la zona: el visor coloca los manípulos,
+  dibuja las mangueras y muestra las tres energías y los nervios por los que viaja el campo.
+
+- MÓVIL (Android e iOS): se adapta sola al abrirla en el teléfono, con barra inferior
+  (Simulador, Programas, Trabajo, Casos, Más). Para instalarla como app:
+    · Android (Chrome): menú ⋮ → «Instalar aplicación» o «Añadir a pantalla de inicio».
+    · iPhone (Safari): botón Compartir → «Añadir a pantalla de inicio».
+
+Idiomas: español, portugués, francés, inglés y alemán (selector en la cabecera).
+Los textos nuevos de veterinaria están en español; los que aún no tienen traducción
+se muestran en español al cambiar de idioma.
+Tema claro u oscuro: botón sol/luna junto al idioma.
+
+Modelos 3D de los animales
+--------------------------
+  Caballo: «1801005 - Ping Pong» (Sketchfab), licencia Creative Commons Atribución 4.0.
+  Perro: «доберман dog» (Sketchfab), licencia Creative Commons Atribución 4.0.
+  Adaptados para el manual: escala real, pose, textura y sombreado de pelaje.
+  La licencia exige mantener esta atribución (también está en el pie de la página).
+
+Equipos 3D: TITANS, TITANS MINI y TITANS VET EQUINO (maleta de transporte),
+reconstruidos a partir de las fotos, los vídeos y las medidas de los catálogos.
