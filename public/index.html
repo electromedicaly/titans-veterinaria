@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="dark" class="con-intro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -108,11 +108,14 @@ a{color:#e2e6ea}
 #intro .ib{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 16px}
 #intro button{font:700 18px/1.2 "IBM Plex Sans",system-ui;color:#fff;background:rgba(12,13,15,.62);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:13px 24px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #intro svg{width:22px;height:22px;flex:none}
+#intro button[hidden]{display:none}
+@media (max-width:560px){#intro .ib{gap:10px;flex-wrap:nowrap}#intro button{font-size:14.5px;padding:10px 15px;min-height:46px;gap:7px;white-space:nowrap}#intro svg{width:19px;height:19px}}
 #intro .in-marca,#intro .in-tit{display:none}
 @media (orientation:portrait){#intro{background:radial-gradient(ellipse at 50% 50%,#1a1d22 0%,#0c0d0f 70%)}
 #intro .in-marca{display:block;position:absolute;top:max(13vh,env(safe-area-inset-top));left:0;right:0;text-align:center}#intro .in-marca img{width:min(52vw,230px);height:auto;opacity:.92}
-#intro .in-tit{display:block;position:absolute;bottom:22vh;left:0;right:0;text-align:center;color:#eef1f5}#intro .in-tit b{display:block;font:200 clamp(1.8rem,9vw,2.4rem)/1 N27,"Josefin Sans",system-ui;letter-spacing:.16em;padding-left:.16em;white-space:nowrap}#intro .in-tit span{display:block;margin-top:8px;font:400 .72rem/1.4 "Josefin Sans",system-ui;letter-spacing:.24em;text-transform:uppercase;color:#a9b4c3}}
+#intro .in-tit{display:block;position:absolute;bottom:calc(22vh + 30px);left:0;right:0;text-align:center;color:#eef1f5}#intro .in-tit b{display:block;font:200 clamp(1.8rem,9vw,2.4rem)/1 N27,"Josefin Sans",system-ui;letter-spacing:.16em;padding-left:.16em;white-space:nowrap}#intro .in-tit span{display:block;margin-top:8px;font:400 .72rem/1.4 "Josefin Sans",system-ui;letter-spacing:.24em;text-transform:uppercase;color:#a9b4c3}}
 html.con-intro,html.con-intro body{overflow:hidden}
+html.con-intro main{visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:420px){h1{font-size:1.7rem}.tarjeta{padding:24px 18px}}
 
@@ -128,7 +131,9 @@ html.con-intro,html.con-intro body{overflow:hidden}
   <div class="in-marca" aria-hidden="true"><img src="/portada/ramason.png" alt=""></div>
   <div class="in-tit" aria-hidden="true"><b>TITANS VET</b><span>Fisioterapia y rehabilitación veterinaria</span></div>
   <div class="ib">
-    <button type="button" id="introS"><span>Saltar intro</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5l7 7-7 7M14 5l7 7-7 7"/></svg></button>
+    <button type="button" id="introSon" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path id="introOnd" d="M23 9l-6 6M17 9l6 6"/></svg><span id="introSonT">Activar sonido</span></button>
+    <button type="button" id="introPlay" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg><span>Ver presentación</span></button>
+    <button type="button" id="introS"><span>Omitir introducción</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5l7 7-7 7M14 5l7 7-7 7"/></svg></button>
   </div>
 </div>
 
@@ -308,7 +313,11 @@ html.con-intro,html.con-intro body{overflow:hidden}
     v.preload="auto";v.currentTime=0;
     v.ontimeupdate=function(){if(v.duration)$("introP").style.width=(100*v.currentTime/v.duration)+"%"};
     v.onended=cerrar;v.onerror=cerrar;s.onclick=cerrar;addEventListener("keydown",tecla,true);
-    var p=v.play();if(p&&p.catch)p.catch(function(){b.addEventListener("click",function una(e){if(e.target.closest("button"))return;b.removeEventListener("click",una);v.play().catch(cerrar)})});
+    var son=$("introSon"),pl=$("introPlay");
+    son.onclick=function(){v.muted=!v.muted;son.setAttribute("aria-pressed",String(!v.muted));$("introSonT").textContent=v.muted?"Activar sonido":"Silenciar";$("introOnd").setAttribute("d",v.muted?"M23 9l-6 6M17 9l6 6":"M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13");if(v.paused)v.play().catch(function(){})};
+    function arranca(){pl.hidden=true;v.play().catch(function(){pl.hidden=false})}
+    pl.onclick=arranca;
+    var p=v.play();if(p&&p.catch)p.catch(function(){pl.hidden=false;b.addEventListener("click",function una(e){if(e.target.closest("button"))return;b.removeEventListener("click",una);arranca()})});
     setTimeout(function(){if(!fin&&v.readyState<2&&v.currentTime===0&&v.networkState===3)cerrar()},8000);
   }
   $("verIntro").onclick=function(){intro()};
@@ -332,14 +341,15 @@ html.con-intro,html.con-intro body{overflow:hidden}
   // ---- Arranque ----
   fetch("/api/yo",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
     if(j.ok){ // ya registrada en este dispositivo: entra directa (30 días)
+      document.documentElement.classList.remove("con-intro");
       $("noSoy").textContent="No soy "+String(j.nombre).split(" ")[0];$("noSoy").hidden=false;
       entrar(j.nombre,false);
     }else{
-      var visto=false;try{visto=sessionStorage.getItem("mf_intro")==="1"}catch(e){}
-      var cn=navigator.connection||{},ahorro=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||"")||matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.webdriver;
-      paso("pClave");if(!visto&&!ahorro)intro(function(){paso("pClave")});
+      // El vídeo de presentación va siempre primero; la clave aparece al terminar o al pulsar «Omitir introducción»
+      var cn=navigator.connection||{},ahorro=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||"")||/[?&]intro=0/.test(location.search);
+      if(ahorro){document.documentElement.classList.remove("con-intro");paso("pClave")}else intro(function(){paso("pClave")});
     }
-  }).catch(function(){paso("pClave")});
+  }).catch(function(){document.documentElement.classList.remove("con-intro");paso("pClave")});
 
   // Por si vuelve con el botón «atrás» desde el manual
   addEventListener("pageshow",function(e){if(e.persisted&&yaDentro)location.reload()});
