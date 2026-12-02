@@ -340,13 +340,13 @@ html.con-intro main{visibility:hidden}
 
   // ---- Arranque ----
   fetch("/api/yo",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json()}).then(function(j){
-    if(j.ok){ // ya registrada en este dispositivo: entra directa (30 días)
-      document.documentElement.classList.remove("con-intro");
+    var cn=navigator.connection||{},ahorro=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||"")||/[?&]intro=0/.test(location.search);
+    if(j.ok){ // ya registrada en este dispositivo: tras el vídeo de presentación entra directa (30 días)
       $("noSoy").textContent="No soy "+String(j.nombre).split(" ")[0];$("noSoy").hidden=false;
-      entrar(j.nombre,false);
+      var pasa=function(){document.documentElement.classList.remove("con-intro");entrar(j.nombre,false)};
+      if(ahorro)pasa();else intro(pasa);
     }else{
       // El vídeo de presentación va siempre primero; la clave aparece al terminar o al pulsar «Omitir introducción»
-      var cn=navigator.connection||{},ahorro=cn.saveData||/(^|-)2g$/.test(cn.effectiveType||"")||/[?&]intro=0/.test(location.search);
       if(ahorro){document.documentElement.classList.remove("con-intro");paso("pClave")}else intro(function(){paso("pClave")});
     }
   }).catch(function(){document.documentElement.classList.remove("con-intro");paso("pClave")});
