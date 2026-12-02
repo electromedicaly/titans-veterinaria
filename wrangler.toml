@@ -1,0 +1,40 @@
+# Manual TITANS Veterinaria con control de acceso (Cloudflare Worker + base de datos D1)
+name = "titans-veterinaria-acceso"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+# Dominio propio
+routes = [
+  { pattern = "titans-veterinaria.electromedicaly.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "titans-veterinaria-acceso"
+# Lo rellena solo la publicación (GitHub o PUBLICAR.bat) con el identificador real de la base
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Informe semanal: los lunes a las 07:00 UTC (08:00 en invierno y 09:00 en verano, hora de Madrid)
+[triggers]
+crons = ["0 7 * * 1"]
+
+[vars]
+CLAVE = "ramason"
+# Huella del manual (public/app/index.html): cambia en cada versión para que los dispositivos descarguen la nueva
+VERSION_APP = "inicial"
+# Datos del aviso de privacidad (pendientes de confirmar)
+RESPONSABLE = "PENDIENTE"
+CONTACTO_PRIVACIDAD = "PENDIENTE"
+# Informe semanal por correo (se activa cuando exista el secreto RESEND_API_KEY)
+INFORME_PARA = ""
+INFORME_DE = "TITANS Veterinaria <informes@electromedicaly.com>"
+
+# Secretos que NO van en este archivo (se guardan con «npx wrangler secret put NOMBRE»):
+#   ADMIN           clave del panel de control /panel (la pone Javier con CLAVE-PANEL.bat)
+#   RESEND_API_KEY  clave del servicio de correo Resend (solo para el informe semanal)

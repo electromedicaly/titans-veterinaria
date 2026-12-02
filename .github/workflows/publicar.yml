@@ -1,25 +1,56 @@
-# Publica automáticamente la web TITANS Veterinaria en Cloudflare Pages
-# cada vez que se suben cambios a la rama main.
-name: Publicar en Cloudflare Pages
+# Publica TITANS Veterinaria (portada con clave + manual + panel) como Worker de Cloudflare.
+# Publica TITANS Veterinaria en cada cambio de main (y también a mano: pestaña Actions → «Run workflow»).
+name: Publicar en Cloudflare
 
 on:
   push:
     branches: [main]
   workflow_dispatch: {}
 
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
 jobs:
   publicar:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BD: titans-veterinaria-acceso
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
 
-      - name: Publicar la carpeta sitio/ en el proyecto titans-vet
-        uses: cloudflare/wrangler-action@v3
+      - name: Preparar Node
+        uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy sitio --project-name=titans-vet --branch=main --commit-dirty=true
+          node-version: 22
+
+      - name: Instalar wrangler
+        run: npm install --no-save --no-audit --no-fund wrangler@4
+
+      - name: Base de datos D1 (se crea la primera vez y se reutiliza después)
+        run: |
+          ID=$(npx wrangler d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const l=JSON.parse(s.slice(s.indexOf('[')));const b=l.find(x=>x.name===process.env.BD);process.stdout.write(b?b.uuid:'')})")
+          if [ -z "$ID" ]; then
+            npx wrangler d1 create "$BD"
+            ID=$(npx wrangler d1 list --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const l=JSON.parse(s.slice(s.indexOf('[')));const b=l.find(x=>x.name===process.env.BD);process.stdout.write(b?b.uuid:'')})")
+          fi
+          test -n "$ID"
+          echo "Base D1: $ID"
+          sed -i "s/database_id = \"[^\"]*\"/database_id = \"$ID\"/" wrangler.toml
+
+      - name: Huella del manual (para que los dispositivos descarguen solo lo que cambia)
+        run: sed -i "s/VERSION_APP = \"[^\"]*\"/VERSION_APP = \"$(md5sum public/app/index.html | cut -c1-12)\"/" wrangler.toml
+
+      - name: Crear las tablas (no borra nada si ya existen)
+        run: npx wrangler d1 execute "$BD" --remote --file=schema.sql --yes
+
+      - name: Publicar el Worker
+        run: npx wrangler deploy
+
+      - name: Secretos configurados
+        run: npx wrangler secret list

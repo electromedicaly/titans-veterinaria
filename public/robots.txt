@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /$
+Allow: /portada/
+Allow: /privacidad
+Disallow: /app/
+Disallow: /panel
+Disallow: /api/
+Sitemap: https://titans-veterinaria.electromedicaly.com/sitemap.xml

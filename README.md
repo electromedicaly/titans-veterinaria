@@ -1,8 +1,10 @@
-# TITANS Veterinaria — manual web interactivo
+# TITANS Veterinaria · manual interactivo con acceso por clave
 
-- `sitio/`: la web completa tal como se publica.
-- `.github/workflows/publicar.yml`: publica `sitio/` en Cloudflare Pages (proyecto `titans-vet`, dominio titans-veterinaria.electromedicaly.com) en cada cambio de la rama `main`.
+Manual web de RAMASON TITANS VET (fisioterapia y rehabilitación veterinaria) publicado en https://titans-veterinaria.electromedicaly.com.
 
-Secretos necesarios en GitHub (Settings → Secrets and variables → Actions):
-- `CLOUDFLARE_API_TOKEN`: token de Cloudflare con permiso «Cloudflare Pages: Editar».
-- `CLOUDFLARE_ACCOUNT_ID`: identificador de la cuenta de Cloudflare.
+- `public/index.html`: portada pública con vídeo, clave (`ramason`) y registro.
+- `public/app/`: el manual completo (solo accesible tras la clave) y `seguimiento.js` (medición de uso).
+- `worker.js` + `schema.sql` + `wrangler.toml`: servidor en Cloudflare Workers con base de datos D1 y panel en `/panel`.
+- Publicación: GitHub Actions (`.github/workflows/publicar.yml`) o `PUBLICAR.bat` desde el ordenador.
+
+Detalles y tareas pendientes en `LEEME.md`.
