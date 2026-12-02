@@ -40,9 +40,9 @@ Un enlace a una sección concreta también funciona: `https://titans-veterinaria
 
 ## Publicación
 - Worker `titans-veterinaria-acceso` con base D1 `titans-veterinaria-acceso`, en https://titans-veterinaria.electromedicaly.com.
-- Para volver a publicar tras cualquier cambio: doble clic en **PUBLICAR.bat**. Si Cloudflare pide iniciar sesión, pulsa Permitir en el navegador.
-- Clave del panel: doble clic en **CLAVE-PANEL.bat** (se puede cambiar cuando quieras de la misma forma).
-- Publicación desde GitHub: preparada, pero el token guardado en GitHub solo tiene permiso de Pages. Si le añades en Cloudflare los permisos *Cuenta › Scripts de Workers › Editar*, *Cuenta › D1 › Editar* y *Zona electromedicaly.com › Rutas de Workers › Editar*, GitHub podrá publicar solo.
+- **Se publica solo**: cada cambio que se sube a GitHub (`electromedicaly/titans-veterinaria`, rama main) se publica en unos 2 minutos. El token de GitHub tiene permisos de Pages, Workers, D1, rutas y DNS.
+- También se puede publicar desde el ordenador con **PUBLICAR.bat** (si Cloudflare pide iniciar sesión, pulsa Permitir).
+- **Clave del panel**: guárdala en GitHub como secreto `CLAVE_PANEL` (Settings › Secrets and variables › Actions) y se aplica en la siguiente publicación; o con doble clic en **CLAVE-PANEL.bat**.
 
 ## Pendiente de tus datos
 - **Aviso de privacidad**: en `wrangler.toml`, rellena `RESPONSABLE` (empresa o persona responsable de los datos) y `CONTACTO_PRIVACIDAD` (el correo para pedir el borrado) y vuelve a publicar. Mientras falten, el aviso muestra «pendiente» y el panel te lo recuerda.
