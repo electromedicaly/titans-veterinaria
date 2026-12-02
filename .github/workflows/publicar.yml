@@ -52,5 +52,11 @@ jobs:
       - name: Publicar el Worker
         run: npx wrangler deploy
 
+      - name: Clave del panel (si está guardada en GitHub como CLAVE_PANEL)
+        env:
+          CLAVE_PANEL: ${{ secrets.CLAVE_PANEL }}
+        run: |
+          if [ -n "$CLAVE_PANEL" ]; then printf '%s' "$CLAVE_PANEL" | npx wrangler secret put ADMIN; else echo "Sin CLAVE_PANEL en GitHub: se mantiene la clave del panel que hubiera"; fi
+
       - name: Secretos configurados
         run: npx wrangler secret list
